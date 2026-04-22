@@ -1,0 +1,4 @@
+# Example CSV data file (optional). You can use ORDER_DATA_FILE=test-data/order-multiple-products.csv
+# product_name,quantity
+14.1-inch Laptop,1
+Build your own cheap computer,2

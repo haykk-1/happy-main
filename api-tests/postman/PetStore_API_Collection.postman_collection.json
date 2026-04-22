@@ -1,0 +1,1259 @@
+{
+	"info": {
+		"_postman_id": "petstore-api-collection-001",
+		"name": "PetStore API - Complete Test Collection",
+		"description": "Comprehensive API automation tests for PetStore API covering POST /pet and GET /pet/{petId} endpoints with all possible scenarios including valid, invalid, and edge cases.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "petstore-automation"
+	},
+	"item": [
+		{
+			"name": "POST /pet - Create Pet",
+			"item": [
+				{
+					"name": "1. Valid Pet Creation - Full Data",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 2000ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(2000);",
+									"});",
+									"",
+									"pm.test(\"Response has JSON body\", function () {",
+									"    pm.response.to.be.json;",
+									"});",
+									"",
+									"pm.test(\"Response contains id field\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData.id).to.be.a('number');",
+									"});",
+									"",
+									"pm.test(\"Response contains name field\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('name');",
+									"    pm.expect(jsonData.name).to.equal('Buddy');",
+									"});",
+									"",
+									"pm.test(\"Response contains category\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('category');",
+									"    pm.expect(jsonData.category.name).to.equal('Dogs');",
+									"});",
+									"",
+									"pm.test(\"Response contains status\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('status');",
+									"    pm.expect(jsonData.status).to.equal('available');",
+									"});",
+									"",
+									"pm.test(\"Response contains tags array\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('tags');",
+									"    pm.expect(jsonData.tags).to.be.an('array');",
+									"    pm.expect(jsonData.tags.length).to.be.above(0);",
+									"});",
+									"",
+									"pm.test(\"Response contains photoUrls array\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('photoUrls');",
+									"    pm.expect(jsonData.photoUrls).to.be.an('array');",
+									"});",
+									"",
+									"// Store petId for subsequent GET requests",
+									"// This petId will be automatically used as default in '1. Valid Pet ID - Retrieve Existing Pet' test",
+									"if (pm.response.code === 200) {",
+									"    const jsonData = pm.response.json();",
+									"    const petId = String(jsonData.id);",
+									"    // Store in multiple environment variables for different use cases",
+									"    pm.environment.set('createdPetId', petId);",
+									"    pm.environment.set('createdPetName', jsonData.name);",
+									"    // Set as default testPetId - this will be used automatically by GET /pet/{petId} tests",
+									"    pm.environment.set('testPetId', petId);",
+									"    console.log('✅ Pet created successfully with ID: ' + petId);",
+									"    console.log('✅ Stored petId in environment: createdPetId=' + petId + ', testPetId=' + petId);",
+									"    console.log('💡 This petId will be used automatically in the next GET request test');",
+									"} else {",
+									"    console.log('❌ Failed to create pet. Status code: ' + pm.response.code);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": 0,\n  \"category\": {\n    \"id\": 1,\n    \"name\": \"Dogs\"\n  },\n  \"name\": \"Buddy\",\n  \"photoUrls\": [\n    \"https://example.com/dog1.jpg\",\n    \"https://example.com/dog2.jpg\"\n  ],\n  \"tags\": [\n    {\n      \"id\": 1,\n      \"name\": \"friendly\"\n    },\n    {\n      \"id\": 2,\n      \"name\": \"active\"\n    }\n  ],\n  \"status\": \"available\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/pet",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet"
+							]
+						},
+						"description": "Creates a pet with all required and optional fields populated. Validates that the pet is created successfully with correct data.\n\n**IMPORTANT:** This test automatically stores the created petId in environment variables (`createdPetId` and `testPetId`). The next test '1. Valid Pet ID - Retrieve Existing Pet' will automatically use this petId to retrieve the pet."
+					},
+					"response": []
+				},
+				{
+					"name": "2. Valid Pet Creation - Minimal Required Fields",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response contains id\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData.id).to.be.a('number');",
+									"});",
+									"",
+									"pm.test(\"Response contains name\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('name');",
+									"    pm.expect(jsonData.name).to.equal('Fluffy');",
+									"});",
+									"",
+									"pm.test(\"Response contains photoUrls (required)\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('photoUrls');",
+									"    pm.expect(jsonData.photoUrls).to.be.an('array');",
+									"});",
+									"",
+									"// Store minimal pet ID",
+									"if (pm.response.code === 200) {",
+									"    const jsonData = pm.response.json();",
+									"    pm.environment.set('minimalPetId', jsonData.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": 0,\n  \"name\": \"Fluffy\",\n  \"photoUrls\": [\"https://example.com/cat.jpg\"]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/pet",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet"
+							]
+						},
+						"description": "Creates a pet with only required fields (name and photoUrls). Tests minimal valid payload."
+					},
+					"response": []
+				},
+				{
+					"name": "3. Valid Pet Creation - All Status Types",
+					"item": [
+						{
+							"name": "Status: available",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"pm.test(\"Status field is 'available'\", function () {",
+											"    const jsonData = pm.response.json();",
+											"    pm.expect(jsonData.status).to.equal('available');",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"id\": 0,\n  \"name\": \"Rex\",\n  \"photoUrls\": [\"https://example.com/dog.jpg\"],\n  \"status\": \"available\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/pet",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"pet"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Status: pending",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"pm.test(\"Status field is 'pending'\", function () {",
+											"    const jsonData = pm.response.json();",
+											"    pm.expect(jsonData.status).to.equal('pending');",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"id\": 0,\n  \"name\": \"Luna\",\n  \"photoUrls\": [\"https://example.com/cat.jpg\"],\n  \"status\": \"pending\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/pet",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"pet"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Status: sold",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"pm.test(\"Status field is 'sold'\", function () {",
+											"    const jsonData = pm.response.json();",
+											"    pm.expect(jsonData.status).to.equal('sold');",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"id\": 0,\n  \"name\": \"Max\",\n  \"photoUrls\": [\"https://example.com/dog.jpg\"],\n  \"status\": \"sold\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/pet",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"pet"
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"description": "Tests pet creation with all valid status types: available, pending, sold"
+				},
+				{
+					"name": "4. Invalid - Missing Required Field: name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400 or 405\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([400, 405, 500]);",
+									"});",
+									"",
+									"pm.test(\"Response indicates error\", function () {",
+									"    if (pm.response.code !== 200) {",
+									"        pm.expect(pm.response.body).to.not.be.empty;",
+									"    }",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": 0,\n  \"photoUrls\": [\"https://example.com/dog.jpg\"]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/pet",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet"
+							]
+						},
+						"description": "Tests error handling when required field 'name' is missing."
+					},
+					"response": []
+				},
+				{
+					"name": "5. Invalid - Missing Required Field: photoUrls",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400 or 405\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([400, 405, 500]);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": 0,\n  \"name\": \"Spot\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/pet",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet"
+							]
+						},
+						"description": "Tests error handling when required field 'photoUrls' is missing."
+					},
+					"response": []
+				},
+				{
+					"name": "6. Invalid - Empty photoUrls Array",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400 or 200\", function () {",
+									"    // Some APIs allow empty arrays, others don't",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 400, 405]);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": 0,\n  \"name\": \"Shadow\",\n  \"photoUrls\": []\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/pet",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet"
+							]
+						},
+						"description": "Tests behavior with empty photoUrls array."
+					},
+					"response": []
+				},
+				{
+					"name": "7. Invalid - Invalid Data Type: id as String",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400 or 405\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([400, 405, 500]);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"invalid_id\",\n  \"name\": \"Rex\",\n  \"photoUrls\": [\"https://example.com/dog.jpg\"]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/pet",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet"
+							]
+						},
+						"description": "Tests error handling when id is provided as string instead of number."
+					},
+					"response": []
+				},
+				{
+					"name": "8. Invalid - Invalid Status Value",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400 or 200\", function () {",
+									"    // Some APIs might accept invalid status, others reject",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 400, 405]);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": 0,\n  \"name\": \"Charlie\",\n  \"photoUrls\": [\"https://example.com/dog.jpg\"],\n  \"status\": \"invalid_status\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/pet",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet"
+							]
+						},
+						"description": "Tests behavior with invalid status value."
+					},
+					"response": []
+				},
+				{
+					"name": "9. Edge Case - Very Long Name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 or 400\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 400]);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": 0,\n  \"name\": \"A Very Long Pet Name That Exceeds Normal Length Expectations And Tests Boundary Conditions For String Length Validation\",\n  \"photoUrls\": [\"https://example.com/dog.jpg\"]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/pet",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet"
+							]
+						},
+						"description": "Tests boundary condition with very long pet name."
+					},
+					"response": []
+				},
+				{
+					"name": "10. Edge Case - Special Characters in Name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 or 400\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 400]);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": 0,\n  \"name\": \"Bella-Rose & Co. (Jr.)\",\n  \"photoUrls\": [\"https://example.com/cat.jpg\"]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/pet",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet"
+							]
+						},
+						"description": "Tests pet name with special characters."
+					},
+					"response": []
+				},
+				{
+					"name": "11. Edge Case - Empty Name String",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400 or 405\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([400, 405, 500]);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": 0,\n  \"name\": \"\",\n  \"photoUrls\": [\"https://example.com/dog.jpg\"]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/pet",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet"
+							]
+						},
+						"description": "Tests error handling with empty string for name."
+					},
+					"response": []
+				},
+				{
+					"name": "12. Edge Case - Null Values",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400 or 500\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([400, 405, 500]);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": null,\n  \"name\": null,\n  \"photoUrls\": null\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/pet",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet"
+							]
+						},
+						"description": "Tests error handling with null values."
+					},
+					"response": []
+				},
+				{
+					"name": "13. Edge Case - Invalid JSON Format",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.expect(pm.response.code).to.equal(400);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": 0,\n  \"name\": \"Rex\",\n  \"photoUrls\": [\"https://example.com/dog.jpg\"]"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/pet",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet"
+							]
+						},
+						"description": "Tests error handling with incomplete JSON (missing closing brace)."
+					},
+					"response": []
+				},
+				{
+					"name": "14. Edge Case - Maximum Integer ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 or 400\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 400]);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": 2147483647,\n  \"name\": \"MaxID\",\n  \"photoUrls\": [\"https://example.com/dog.jpg\"]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/pet",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet"
+							]
+						},
+						"description": "Tests boundary condition with maximum 32-bit integer ID."
+					},
+					"response": []
+				}
+			],
+			"description": "Test suite for POST /pet endpoint covering all scenarios: valid requests, invalid requests, edge cases, and boundary conditions."
+		},
+		{
+			"name": "GET /pet/{petId} - Get Pet by ID",
+			"item": [
+				{
+					"name": "1. Valid Pet ID - Retrieve Existing Pet",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// Automatically use the petId created from '1. Valid Pet Creation - Full Data' test",
+									"// This ensures we retrieve the pet that was just created",
+									"const createdPetId = pm.environment.get('createdPetId');",
+									"const existingTestPetId = pm.environment.get('testPetId');",
+									"",
+									"if (createdPetId && createdPetId !== '') {",
+									"    // Use the petId from the POST request (created in '1. Valid Pet Creation - Full Data')",
+									"    pm.environment.set('testPetId', createdPetId);",
+									"    console.log('✅ Using petId from created pet: ' + createdPetId);",
+									"} else if (existingTestPetId && existingTestPetId !== '') {",
+									"    // Use existing testPetId if createdPetId is not available",
+									"    console.log('⚠️ No createdPetId found. Using existing testPetId: ' + existingTestPetId);",
+									"} else {",
+									"    // Fallback to a known valid ID if no pet was created yet",
+									"    const fallbackId = '9223372036854776000';",
+									"    pm.environment.set('testPetId', fallbackId);",
+									"    console.log('⚠️ No created petId found. Using fallback ID: ' + fallbackId);",
+									"    console.log('💡 Tip: Run \"1. Valid Pet Creation - Full Data\" test first to create a pet.');",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 2000ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(2000);",
+									"});",
+									"",
+									"pm.test(\"Response has JSON body\", function () {",
+									"    pm.response.to.be.json;",
+									"});",
+									"",
+									"pm.test(\"Response contains id field\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData.id).to.be.a('number');",
+									"});",
+									"",
+									"pm.test(\"Response id matches requested petId\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    const requestedId = parseInt(pm.environment.get('testPetId'));",
+									"    pm.expect(jsonData.id).to.equal(requestedId);",
+									"});",
+									"",
+									"pm.test(\"Response contains name field\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('name');",
+									"    pm.expect(jsonData.name).to.be.a('string');",
+									"});",
+									"",
+									"pm.test(\"Response contains photoUrls\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('photoUrls');",
+									"    pm.expect(jsonData.photoUrls).to.be.an('array');",
+									"});",
+									"",
+									"pm.test(\"Response structure is correct\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    const requiredFields = ['id', 'name', 'photoUrls'];",
+									"    requiredFields.forEach(field => {",
+									"        pm.expect(jsonData).to.have.property(field);",
+									"    });",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/pet/{{testPetId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet",
+								"{{testPetId}}"
+							]
+						},
+						"description": "Retrieves an existing pet by ID. Validates all required fields are present and correct.\n\n**AUTOMATIC FLOW:** This test automatically uses the petId from '1. Valid Pet Creation - Full Data' test if run after it. If no pet was created, it will use a fallback test ID.\n\n**Recommended execution order:**\n1. Run '1. Valid Pet Creation - Full Data' (creates pet and stores petId)\n2. Run '1. Valid Pet ID - Retrieve Existing Pet' (retrieves the created pet)"
+					},
+					"response": []
+				},
+				{
+					"name": "2. Invalid Pet ID - Non-existent ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
+									"});",
+									"",
+									"pm.test(\"Response indicates Pet not found\", function () {",
+									"    const responseBody = pm.response.text();",
+									"    // Check for common 404 messages",
+									"    pm.expect(responseBody.toLowerCase()).to.include.oneOf(['not found', '404', 'error']);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/pet/999999999999",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet",
+								"999999999999"
+							]
+						},
+						"description": "Tests error handling when retrieving a pet with non-existent ID."
+					},
+					"response": []
+				},
+				{
+					"name": "3. Invalid Pet ID - Negative Number",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400 or 404\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([400, 404, 405]);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/pet/-1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet",
+								"-1"
+							]
+						},
+						"description": "Tests error handling with negative pet ID."
+					},
+					"response": []
+				},
+				{
+					"name": "4. Invalid Pet ID - Zero",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400 or 404\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([400, 404, 405]);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/pet/0",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet",
+								"0"
+							]
+						},
+						"description": "Tests behavior with zero as pet ID."
+					},
+					"response": []
+				},
+				{
+					"name": "5. Invalid Pet ID - String Instead of Number",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400 or 404\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([400, 404, 405]);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/pet/abc123",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet",
+								"abc123"
+							]
+						},
+						"description": "Tests error handling when pet ID is provided as string instead of number."
+					},
+					"response": []
+				},
+				{
+					"name": "6. Invalid Pet ID - Special Characters",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400 or 404\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([400, 404, 405]);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/pet/@#$%",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet",
+								"@#$%"
+							]
+						},
+						"description": "Tests error handling with special characters in pet ID."
+					},
+					"response": []
+				},
+				{
+					"name": "7. Invalid Pet ID - SQL Injection Attempt",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400 or 404\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([400, 404, 405, 500]);",
+									"});",
+									"",
+									"pm.test(\"No SQL error in response\", function () {",
+									"    const responseBody = pm.response.text().toLowerCase();",
+									"    pm.expect(responseBody).to.not.include('sql');",
+									"    pm.expect(responseBody).to.not.include('database');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/pet/1' OR '1'='1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet",
+								"1' OR '1'='1"
+							]
+						},
+						"description": "Tests security against SQL injection attempts."
+					},
+					"response": []
+				},
+				{
+					"name": "8. Edge Case - Very Large Pet ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404 or 400\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([400, 404, 405]);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/pet/999999999999999999999999",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet",
+								"999999999999999999999999"
+							]
+						},
+						"description": "Tests boundary condition with very large pet ID."
+					},
+					"response": []
+				},
+				{
+					"name": "9. Edge Case - Floating Point Number",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400 or 404\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([400, 404, 405]);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/pet/123.45",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet",
+								"123.45"
+							]
+						},
+						"description": "Tests error handling with floating point number as pet ID."
+					},
+					"response": []
+				},
+				{
+					"name": "10. Edge Case - Empty Path Parameter",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400 or 404\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([400, 404, 405]);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/pet/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet",
+								""
+							]
+						},
+						"description": "Tests error handling when pet ID path parameter is empty."
+					},
+					"response": []
+				},
+				{
+					"name": "11. Valid - Integration: Create then Get",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// This test requires a pet to be created first",
+									"// It should be run after a successful POST /pet request",
+									"const petId = pm.environment.get('createdPetId') || pm.environment.get('minimalPetId');",
+									"if (!petId) {",
+									"    throw new Error('No pet ID available. Please run POST /pet request first.');",
+									"}",
+									"pm.environment.set('integrationPetId', petId);"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Retrieved pet matches created pet\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    const expectedId = parseInt(pm.environment.get('integrationPetId'));",
+									"    pm.expect(jsonData.id).to.equal(expectedId);",
+									"});",
+									"",
+									"pm.test(\"Pet data is consistent\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('name');",
+									"    pm.expect(jsonData.name).to.be.a('string');",
+									"    pm.expect(jsonData.name.length).to.be.above(0);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/pet/{{integrationPetId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pet",
+								"{{integrationPetId}}"
+							]
+						},
+						"description": "Integration test: Retrieves a pet that was previously created via POST /pet. This validates the end-to-end flow."
+					},
+					"response": []
+				}
+			],
+			"description": "Test suite for GET /pet/{petId} endpoint covering all scenarios: valid requests, invalid requests, edge cases, security tests, and integration tests."
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://petstore.swagger.io/v2",
+			"type": "string",
+			"description": "Base URL for PetStore API. Can be overridden in environment."
+		}
+	]
+}

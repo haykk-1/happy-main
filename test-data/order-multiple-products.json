@@ -1,0 +1,23 @@
+{
+  "orderName": "multiple-products-default",
+  "products": [
+    {
+      "name": "14.1-inch Laptop",
+      "quantity": 1
+    },
+    {
+      "name": "Build your own cheap computer",
+      "quantity": 2
+    }
+  ],
+  "guest": {
+    "firstName": "Test",
+    "lastName": "User",
+    "email": "test.user@example.com",
+    "country": "United States",
+    "city": "New York",
+    "address1": "123 Test Street",
+    "zip": "10001",
+    "phone": "+1 555 0100"
+  }
+}

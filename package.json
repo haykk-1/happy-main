@@ -1,0 +1,28 @@
+{
+  "name": "demowebshop-playwright-pom",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright UI automation (TS) using POM - Demo Web Shop: place order with multiple products and price checks.",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "PWDEBUG=1 playwright test",
+    "report:html": "playwright show-report",
+    "report:allure:generate": "allure generate ./allure-results --clean -o ./allure-report",
+    "report:allure:open": "allure open ./allure-report",
+    "lint": "eslint . --ext .ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.7",
+    "@typescript-eslint/eslint-plugin": "^8.52.0",
+    "@typescript-eslint/parser": "^8.52.0",
+    "allure-playwright": "^3.0.0-beta.10",
+    "dotenv": "^16.4.5",
+    "eslint": "^9.16.0",
+    "globals": "^17.0.0",
+    "typescript": "^5.7.3"
+  }
+}
